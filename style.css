@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: #000;
+    font-family: 'Courier Prime', monospace;
+}
+
+.monitor {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: #252525;
+    padding: 3px;
+    display: flex;
+}
+
+.terminal-window {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: #050505;
+    border: 2px solid #777;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* TITLE */
+
+.terminal-title {
+    height: 42px;
+    min-height: 42px;
+    background: #292929;
+    color: #E8E8D8;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #777;
+}
+
+/* MAIN SCREEN */
+
+.terminal-screen {
+    flex: 1;
+    min-height: 0;
+    padding: 18px 14px;
+    background: #050505;
+    color: #E8E8D8;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    position: relative;
+}
+
+/* SECTION LABELS */
+
+.section-label {
+    color: #999999;
+    font-size: 12px;
+    letter-spacing: 1px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #555;
+}
+
+/* INPUT SECTION */
+
+.input-section {
+    flex-shrink: 0;
+}
+
+.command-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 0;
+    width: 100%;
+}
+
+.command-line label {
+    color: #E8E8D8;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+#commandInput {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #E8E8D8;
+    font-family: 'Courier Prime', monospace;
+    font-size: 14px;
+    caret-color: #E8E8D8;
+}
+
+/* RESULTS SECTION */
+
+.result-section {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 150px;
+}
+
+.result-box {
+    flex: 1;
+    min-height: 120px;
+    margin-top: 10px;
+    padding: 14px;
+    border: 1px solid #777;
+    background: #080808;
+    overflow-y: auto;
+}
+
+/* RESULT TEXT */
+
+.terminal-output p {
+    color: #E8E8D8;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 4px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* BLINKING CURSOR */
+
+.cursor {
+    width: 9px;
+    height: 16px;
+    background: #E8E8D8;
+    animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+    to {
+        visibility: hidden;
+    }
+}
+
+/* HORIZONTAL BACKGROUND LINES */
+
+.terminal-screen::after,
+.result-box::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+}
+
+/* SCROLLBARS */
+
+.terminal-screen::-webkit-scrollbar,
+.result-box::-webkit-scrollbar {
+    width: 5px;
+}
+
+.terminal-screen::-webkit-scrollbar-thumb,
+.result-box::-webkit-scrollbar-thumb {
+    background: #777;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .terminal-title {
+        height: 38px;
+        min-height: 38px;
+        font-size: 12px;
+    }
+
+    .terminal-screen {
+        padding: 14px 10px;
+        gap: 18px;
+    }
+
+    .section-label {
+        font-size: 11px;
+    }
+
+    .command-line label,
+    #commandInput {
+        font-size: 13px;
+    }
+
+    .terminal-output p {
+        font-size: 12px;
+    }
+}
